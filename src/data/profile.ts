@@ -68,16 +68,16 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export const telemetry = ['2.5+ yrs in production', '11 apps launched', 'React · React Native · Node', 'Base · Noida, IN']
+export const telemetry = ['Nearly 3 yrs in production', '11 apps launched', 'React · React Native · Node', 'Base · Noida, IN']
 
 export const about = {
   paragraphs: [
-    'I’m a full-stack developer with 2.5+ years of building and shipping production web and mobile apps. Most of that time was at AccessAI, where I worked across the whole stack: payment flows and doctor payouts, healthcare APIs on Next.js and PostgreSQL, eleven white-label React Native apps for hotels, and a Sentinel-2 imagery dashboard on ArcGIS.',
+    'I’m a full-stack developer with nearly 3 years of building and shipping production web and mobile apps. Most of that time was at AccessAI, where I worked across the whole stack: payment flows and doctor payouts, healthcare APIs on Next.js and PostgreSQL, eleven white-label React Native apps for hotels, and a Sentinel-2 imagery dashboard on ArcGIS.',
     'I care about the parts users never see: idempotent webhooks, clean database migrations, accessible markup, state that survives a flaky network. Outside work I build things that mix maps, real-time data and LLMs.',
     'Day to day I work in JavaScript and TypeScript, with Python and Java when the job calls for it, and I use Claude Code, ChatGPT and GitHub Copilot as part of my workflow.',
   ],
   stats: [
-    { value: '2.5+', label: 'Years in production' },
+    { value: '~3', label: 'Years in production' },
     { value: '11', label: 'White-label apps shipped' },
     { value: '4', label: 'Payment gateways integrated' },
     { value: '67', label: 'Files made WCAG-ready' },
