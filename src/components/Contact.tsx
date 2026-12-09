@@ -8,6 +8,7 @@ import { Starfield } from './ui/Starfield'
 const channels = [
   { label: 'LinkedIn', value: `in/${profile.linkedinHandle}`, href: profile.linkedin, external: true },
   { label: 'GitHub', value: `@${profile.githubHandle}`, href: profile.github, external: true },
+  { label: 'LeetCode', value: `u/${profile.leetcodeHandle}`, href: profile.leetcode, external: true },
   { label: 'Resume', value: 'Download PDF', href: asset(profile.resume), external: true },
 ]
 
@@ -53,7 +54,7 @@ export function Contact() {
           </a>
         </Reveal>
 
-        <ul className="mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
+        <ul className="mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {channels.map((channel, i) => (
             <li key={channel.label}>
               <Reveal delay={i * 0.06}>

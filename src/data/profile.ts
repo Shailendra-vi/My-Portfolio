@@ -56,6 +56,8 @@ export const profile = {
   linkedinHandle: 'shailendra-v',
   github: 'https://github.com/Shailendra-vi',
   githubHandle: 'Shailendra-vi',
+  leetcode: 'https://leetcode.com/u/shailendra_sv',
+  leetcodeHandle: 'shailendra_sv',
   resume: '/Shailendra-Vishwakarma-Resume.pdf',
   avatar: '/avatar.jpg',
 }
@@ -72,9 +74,9 @@ export const telemetry = ['2.5+ yrs in production', '11 apps launched', 'React �
 
 export const about = {
   paragraphs: [
-    'I’m a full-stack developer with 2.5+ years of building and shipping production web and mobile apps. Most of that time was at AccessAI, where I worked across the whole stack: payment flows and doctor payouts, healthcare APIs on Next.js and PostgreSQL, eleven white-label React Native apps for hotels, and a Sentinel-2 imagery dashboard on ArcGIS.',
+    'I’m a full-stack developer with nearly three years of building and shipping production web and mobile apps. Most of that time was at AccessAI, where I worked across the whole stack: payment flows and doctor payouts, healthcare APIs on Next.js and PostgreSQL, eleven white-label React Native apps for hotels, and a Sentinel-2 imagery dashboard on ArcGIS.',
     'I care about the parts users never see: idempotent webhooks, clean database migrations, accessible markup, state that survives a flaky network. Outside work I build things that mix maps, real-time data and LLMs.',
-    'Day to day I work in JavaScript and TypeScript, with Python and Java when the job calls for it, and I use Claude Code, ChatGPT and GitHub Copilot as part of my workflow.',
+    'Day to day I work in JavaScript and TypeScript, with Python and Java when the job calls for it, and I use Claude Code, ChatGPT and GitHub Copilot as part of my workflow. I keep my problem-solving sharp with 250+ solved questions on LeetCode and GeeksforGeeks.',
   ],
   stats: [
     { value: '2.5+', label: 'Years in production' },
@@ -103,7 +105,7 @@ export const experience: Role[] = [
       {
         title: 'Payments & payouts',
         points: [
-          'Built consultation payments end to end, then moved the gateway from Stripe to Razorpay behind an adapter layer, with HMAC webhook verification, event-level idempotency and a pending-booking model that books only after payment clears.',
+          'Built consultation payments end to end, then moved the gateway from Stripe to Razorpay behind an adapter layer, with HMAC webhook verification, event-level idempotency with claim-based deduplication and stale-claim recovery, and a pending-booking model that books only after payment clears.',
           'Shipped doctor payouts on Razorpay Route: in-app KYC, an earnings ledger, OTP-verified redemption and a monthly payout cron, plus patient refunds with doctor OTP approval and PDF receipts.',
           'Integrated Shift4 and FreedomPay for card validation with AVS checks, and hardened guest checkout with retry limits and request timeouts.',
         ],
@@ -114,7 +116,7 @@ export const experience: Role[] = [
         points: [
           'Delivered prescription and medication management from SQL migrations through repository, service and API layers to the React UI, with RBAC limiting reads to the patient or a treating doctor.',
           'Built server-side APIs with Next.js, Node.js and PostgreSQL for appointments, prescriptions, providers and payments, with request validation and reliable state transitions.',
-          'Built appointment infrastructure across 18 migrations: daily-resetting queue tokens, a full UTC time migration, slot-overlap validation and rescheduling.',
+          'Built appointment infrastructure across 18 migrations: daily-resetting queue tokens, a full UTC time migration, slot-overlap validation, rescheduling and an admin-managed directory of unclaimed doctors that shows in search but can’t be booked or charged.',
         ],
         stack: ['Next.js', 'Node.js', 'PostgreSQL', 'RBAC'],
       },
@@ -123,7 +125,7 @@ export const experience: Role[] = [
         points: [
           'Built and configured 11 white-label apps from one React Native codebase, with per-brand theming, typography, icons, splash screens and Firebase config.',
           'Developed 3 guest booking modules (activities, spa, dining) on the Book4Time and SevenRooms APIs, from availability and add-ons to payment, rescheduling and cancellation.',
-          'Built an in-room TV remote and room controls for lighting, curtains and HVAC, with haptic feedback and Redux Toolkit state.',
+          'Built an in-room TV remote and room controls for lighting, curtains, HVAC and fan speed, dispatching set-top-box commands over REST, with a channel guide, haptic feedback, Redux Toolkit state and dedicated portrait and landscape layouts.',
           'Shipped 6 remote-config-driven home-screen widget types and deep linking with iOS Universal Links and Android App Links, including cold-start routing.',
         ],
         stack: ['React Native', 'Redux Toolkit', 'Firebase', 'Deep linking'],
@@ -183,7 +185,7 @@ export const bands: Band[] = [
     wavelength: '665 nm',
     color: '#ff6b5e',
     title: 'Backend & APIs',
-    items: ['Node.js', 'Express', 'REST APIs', 'Socket.IO'],
+    items: ['Node.js', 'Express', 'REST APIs', 'Webhooks', 'RBAC', 'Socket.IO'],
   },
   {
     code: 'B08',
