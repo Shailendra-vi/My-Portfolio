@@ -70,7 +70,7 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export const telemetry = ['2.5+ yrs in production', '11 apps launched', 'React · React Native · Node', 'Base · Noida, IN']
+export const telemetry = ['Nearly 3 yrs in production', '11 apps launched', 'React · React Native · Node', 'Base · Noida, IN']
 
 export const about = {
   paragraphs: [
@@ -79,7 +79,7 @@ export const about = {
     'Day to day I work in JavaScript and TypeScript, with Python and Java when the job calls for it, and I use Claude Code, ChatGPT and GitHub Copilot as part of my workflow. I keep my problem-solving sharp with 250+ solved questions on LeetCode and GeeksforGeeks.',
   ],
   stats: [
-    { value: '2.5+', label: 'Years in production' },
+    { value: '~3', label: 'Years in production' },
     { value: '11', label: 'White-label apps shipped' },
     { value: '4', label: 'Payment gateways integrated' },
     { value: '67', label: 'Files made WCAG-ready' },
