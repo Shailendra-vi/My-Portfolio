@@ -185,7 +185,7 @@ export const bands: Band[] = [
     wavelength: '665 nm',
     color: '#ff6b5e',
     title: 'Backend & APIs',
-    items: ['Node.js', 'Express', 'REST APIs', 'Webhooks', 'RBAC', 'Socket.IO'],
+    items: ['Node.js', 'Express', 'Spring Boot', 'REST APIs', 'Webhooks', 'RBAC', 'Socket.IO'],
   },
   {
     code: 'B08',
@@ -214,33 +214,33 @@ const repo = (name: string) => `https://github.com/Shailendra-vi/${name}`
 
 export const projects: Project[] = [
   {
-    id: 'khet-explorer',
-    name: 'Khet Explorer',
-    kind: 'Satellite farmland explorer',
+    id: 'upi-offline',
+    name: 'UPI Offline',
+    kind: 'Offline-first payment simulator',
     year: '2026',
     summary:
-      'Explore India’s farmland from space. Sentinel-2 imagery, NDVI crop-health timelines and field-level analytics on an ArcGIS map.',
-    stack: ['React', 'ArcGIS', 'Sentinel-2', 'Zustand', 'Tailwind CSS'],
+      'A UPI payment simulator for dead zones: payments hop phone to phone over a peer mesh, then settle once any device reaches the internet. Every instruction is hybrid-encrypted, so relay phones can carry it without reading it.',
+    stack: ['Java', 'Spring Boot', 'Spring Data JPA', 'H2', 'Docker'],
     frame: 'laptop',
-    live: 'https://khet-explorer.vercel.app',
-    code: [{ label: 'Code', href: repo('Khet-Explorer') }],
-    screenshots: ['/projects/khet-explorer/1.webp'],
+    live: 'https://upi-offline-qy37.onrender.com',
+    code: [{ label: 'Code', href: repo('UPI---Offline') }],
+    screenshots: ['/projects/upi-offline/1.webp'],
   },
-  {
-    id: 'code-nexus',
-    name: 'Code Nexus',
-    kind: 'Coding contest platform',
-    year: '2025',
-    summary:
-      'Admins create contests, problems and test cases; submissions run on a separate compiler service that queues jobs through RabbitMQ to Docker-based workers.',
-    stack: ['Next.js', 'Express', 'Prisma', 'MySQL', 'RabbitMQ', 'Docker'],
-    frame: 'laptop',
-    code: [
-      { label: 'Platform', href: repo('code-nexus-next') },
-      { label: 'Compiler', href: repo('code-nexus-compiler') },
-    ],
-    screenshots: [],
-  },
+  // {
+  //   id: 'code-nexus',
+  //   name: 'Code Nexus',
+  //   kind: 'Coding contest platform',
+  //   year: '2025',
+  //   summary:
+  //     'Admins create contests, problems and test cases; submissions run on a separate compiler service that queues jobs through RabbitMQ to Docker-based workers.',
+  //   stack: ['Next.js', 'Express', 'Prisma', 'MySQL', 'RabbitMQ', 'Docker'],
+  //   frame: 'laptop',
+  //   code: [
+  //     { label: 'Platform', href: repo('code-nexus-next') },
+  //     { label: 'Compiler', href: repo('code-nexus-compiler') },
+  //   ],
+  //   screenshots: [],
+  // },
   // {
   //   id: 'ai-videochat',
   //   name: 'AI VideoChat',
@@ -320,6 +320,19 @@ export const projects: Project[] = [
   //   code: [{ label: 'Code', href: repo('little-corner') }],
   //   screenshots: [],
   // },
+  {
+    id: 'khet-explorer',
+    name: 'Khet Explorer',
+    kind: 'Satellite farmland explorer',
+    year: '2026',
+    summary:
+      'Explore India’s farmland from space. Sentinel-2 imagery, NDVI crop-health timelines and field-level analytics on an ArcGIS map.',
+    stack: ['React', 'ArcGIS', 'Sentinel-2', 'Zustand', 'Tailwind CSS'],
+    frame: 'laptop',
+    live: 'https://khet-explorer.vercel.app',
+    code: [{ label: 'Code', href: repo('Khet-Explorer') }],
+    screenshots: ['/projects/khet-explorer/1.webp'],
+  },
 ]
 
 export const archive = [
