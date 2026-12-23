@@ -29,7 +29,7 @@ export function Starfield({ count = 140, seed = 7, className = '' }: { count?: n
           cx={`${star.x}%`}
           cy={`${star.y}%`}
           r={star.r}
-          fill="#dce3ee"
+          fill="var(--color-text)"
           opacity={star.o}
           className={star.twinkle ? 'motion-safe:animate-twinkle' : undefined}
           style={star.twinkle ? { animationDelay: `${star.delay}s` } : undefined}

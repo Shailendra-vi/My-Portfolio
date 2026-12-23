@@ -275,7 +275,7 @@ export const projects: Project[] = [
     stack: ['React Native', 'Expo', 'Express', 'PostgreSQL'],
     frame: 'phone',
     code: [{ label: 'Code', href: repo('rider-app') }],
-    screenshots: [],
+    screenshots: ['/projects/rider-app/1.webp', '/projects/rider-app/2.webp'],
   },
   {
     id: 'carbon-emission',

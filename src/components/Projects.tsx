@@ -1,142 +1,80 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { useCallback, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
+import { useCallback, useState } from 'react'
 import { archive, profile, projects, type Project } from '../data/profile'
-import { useMediaQuery } from '../hooks/useMediaQuery'
 import { Lightbox } from './Lightbox'
-import { ProjectCard } from './ProjectCard'
+import { ProjectCase } from './ProjectCase'
 import { SectionHeader } from './SectionHeader'
 import { Reveal } from './ui/Reveal'
 
-const header = (
-  <SectionHeader
-    pass="04"
-    tag="Captures"
-    title="Projects"
-    meta={`${projects.length} captures · ${Math.min(...projects.map((p) => Number(p.year)))}–${Math.max(
-      ...projects.map((p) => Number(p.year)),
-    )}`}
-  />
-)
-
-const gutter = 'max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem))'
+const years = projects.map((project) => Number(project.year))
 
 function GithubCard() {
   return (
-    <a
-      data-card
-      href={profile.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative flex w-[70vw] max-w-[320px] shrink-0 snap-center flex-col justify-between rounded-2xl border border-dashed border-line p-7 transition-colors hover:border-ndvi lg:w-[320px]"
-    >
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">End of pass</p>
-      <div>
-        <p className="font-display text-3xl font-extrabold tracking-tight font-expanded">
-          More on GitHub
-          <span aria-hidden="true" className="ml-2 inline-block text-ndvi transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-            ↗
-          </span>
-        </p>
-        <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-ice">@{profile.githubHandle}</p>
-      </div>
-    </a>
-  )
-}
-
-function PinnedTrack({ children }: { children: ReactNode }) {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const viewportRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const [distance, setDistance] = useState(0)
-
-  useLayoutEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    const measure = () => setDistance(Math.max(0, track.scrollWidth - document.documentElement.clientWidth))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(track)
-    window.addEventListener('resize', measure)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', measure)
-    }
-  }, [])
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, [0, 1], [0, -distance])
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
-
-  const followFocus = (event: FocusEvent<HTMLDivElement>) => {
-    const card = (event.target as HTMLElement).closest<HTMLElement>('[data-card]')
-    const section = sectionRef.current
-    if (!card || !section) return
-    if (viewportRef.current) viewportRef.current.scrollLeft = 0
-    const ratio = distance > 0 ? Math.min(1, Math.max(0, (card.offsetLeft - 40) / distance)) : 0
-    const top = section.getBoundingClientRect().top + window.scrollY + ratio * distance
-    window.scrollTo({ top, behavior: 'auto' })
-  }
-
-  return (
-    <div ref={sectionRef} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
-      <div ref={viewportRef} className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16">
-        <div className="mx-auto w-full max-w-6xl px-5">{header}</div>
-        <motion.div
-          ref={trackRef}
-          style={{ x, paddingLeft: gutter, paddingRight: gutter }}
-          onFocus={followFocus}
-          className="relative mt-10 flex w-max items-stretch gap-8"
+    <div className="mx-auto mt-28 max-w-6xl px-5 sm:mt-36">
+      <Reveal>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group surface-glass spotlight relative flex flex-col items-start justify-between gap-7 overflow-hidden rounded-[1.75rem] p-8 transition-[transform,border-color] duration-500 ease-out-expo hover:-translate-y-1 sm:flex-row sm:items-end sm:p-12"
         >
-          {children}
-        </motion.div>
-        <div className="mx-auto mt-8 flex w-full max-w-6xl items-center gap-6 px-5">
-          <div className="relative h-px flex-1 bg-line">
-            <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-ndvi" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-60"
+            style={{ background: 'radial-gradient(circle, color-mix(in oklab, var(--color-ndvi) 35%, transparent), transparent 70%)' }}
+          />
+          <div className="relative">
+            <p className="font-mono text-meta uppercase text-muted">End of pass</p>
+            <p className="mt-5 font-display text-h2 font-extrabold font-expanded">
+              More on GitHub
+              <span
+                aria-hidden="true"
+                className="ml-3 inline-block text-ndvi transition-transform duration-500 ease-out-expo group-hover:-translate-y-1.5 group-hover:translate-x-1.5"
+              >
+                &#8599;
+              </span>
+            </p>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Scroll to pan →</p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function CarouselTrack({ children }: { children: ReactNode }) {
-  return (
-    <div className="py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5">{header}</div>
-      <div
-        role="region"
-        aria-label="Projects, scroll sideways"
-        tabIndex={0}
-        className="mt-12 flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto px-5 pb-6 [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]"
-      >
-        {children}
-      </div>
+          <p className="relative font-mono text-xs uppercase tracking-[0.2em] text-ice">@{profile.githubHandle}</p>
+        </a>
+      </Reveal>
     </div>
   )
 }
 
 function Archive() {
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:pb-28">
+    <div className="mx-auto mt-24 max-w-6xl px-5 sm:mt-28">
       <Reveal>
-        <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-ice">Other signals</h3>
+        <h3 className="font-mono text-meta uppercase text-ice">Other signals</h3>
       </Reveal>
-      <ul className="mt-6 divide-y divide-line border-y border-line">
-        {archive.map((item) => (
-          <li key={item.name}>
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid gap-1.5 px-2 py-5 transition-colors hover:bg-panel/50 sm:grid-cols-[220px_1fr_auto] sm:items-center sm:gap-8"
-            >
-              <span className="font-mono text-sm text-text transition-colors group-hover:text-ndvi">{item.name}</span>
-              <span className="text-sm text-muted">{item.summary}</span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ice">
-                {item.stack} <span aria-hidden="true">↗</span>
-              </span>
-            </a>
+      <ul className="mt-7 border-t border-line/70">
+        {archive.map((item, i) => (
+          <li key={item.name} className="border-b border-line/70">
+            <Reveal delay={Math.min(i, 4) * 0.05}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative grid gap-1.5 px-3 py-6 transition-colors duration-500 sm:grid-cols-[230px_1fr_auto] sm:items-center sm:gap-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-xl bg-linear-to-r from-panel/80 to-transparent transition-transform duration-600 ease-out-expo group-hover:scale-x-100"
+                />
+                <span className="relative font-mono text-sm text-text transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-ndvi">
+                  {item.name}
+                </span>
+                <span className="relative text-sm leading-relaxed text-muted transition-colors group-hover:text-dim">
+                  {item.summary}
+                </span>
+                <span className="relative font-mono text-[11px] uppercase tracking-[0.16em] text-ice/80">
+                  {item.stack}{' '}
+                  <span aria-hidden="true" className="inline-block transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    &#8599;
+                  </span>
+                </span>
+              </a>
+            </Reveal>
           </li>
         ))}
       </ul>
@@ -145,32 +83,34 @@ function Archive() {
 }
 
 export function Projects() {
-  const wide = useMediaQuery('(min-width: 64rem)')
-  const reduce = useReducedMotion()
   const [open, setOpen] = useState<{ project: Project; index: number } | null>(null)
   const close = useCallback(() => setOpen(null), [])
   const setIndex = useCallback((index: number) => setOpen((state) => (state ? { ...state, index } : state)), [])
 
-  const cards = (
-    <>
-      {projects.map((project, i) => (
-        <ProjectCard
-          key={project.id}
-          project={project}
-          index={i}
-          total={projects.length}
-          onOpen={() => setOpen({ project, index: 0 })}
-        />
-      ))}
-      <GithubCard />
-    </>
-  )
-
-  const Track = wide && !reduce ? PinnedTrack : CarouselTrack
-
   return (
-    <section id="projects" className="relative">
-      <Track>{cards}</Track>
+    <section id="projects" className="relative py-28 sm:py-36">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeader
+          pass="04"
+          tag="Captures"
+          title="Projects"
+          meta={`${projects.length} captures · ${Math.min(...years)}–${Math.max(...years)}`}
+        />
+      </div>
+
+      <div className="mt-24 space-y-32 sm:mt-28 sm:space-y-44">
+        {projects.map((project, i) => (
+          <ProjectCase
+            key={project.id}
+            project={project}
+            index={i}
+            total={projects.length}
+            onOpen={() => setOpen({ project, index: 0 })}
+          />
+        ))}
+      </div>
+
+      <GithubCard />
       <Archive />
       <Lightbox project={open?.project ?? null} index={open?.index ?? 0} onIndex={setIndex} onClose={close} />
     </section>

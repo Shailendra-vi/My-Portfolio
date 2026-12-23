@@ -49,21 +49,22 @@ export function Lightbox({ project, index, onIndex, onClose }: LightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-void/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-void/85 p-4 backdrop-blur-xl"
         >
           <motion.figure
-            initial={{ scale: 0.96, y: 12 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.96, y: 12 }}
+            initial={{ scale: 0.94, y: 18, filter: 'blur(10px)' }}
+            animate={{ scale: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ scale: 0.94, y: 18, filter: 'blur(10px)' }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             onClick={(event) => event.stopPropagation()}
             className="relative flex max-h-[92vh] w-full max-w-5xl flex-col items-center"
           >
             <img
               src={asset(project.screenshots[index])}
               alt={`${project.name} screenshot ${index + 1} of ${count}`}
-              className="max-h-[80vh] w-auto rounded-xl border border-line object-contain"
+              className="max-h-[80vh] w-auto rounded-2xl border border-white/10 object-contain shadow-e4"
             />
-            <figcaption className="mt-4 flex w-full items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            <figcaption className="mt-6 flex w-full flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.18em] text-muted">
               <span>
                 {project.name} · {index + 1} / {count}
               </span>
@@ -74,7 +75,7 @@ export function Lightbox({ project, index, onIndex, onClose }: LightboxProps) {
                       type="button"
                       onClick={() => onIndex((index - 1 + count) % count)}
                       aria-label="Previous screenshot"
-                      className="rounded-full border border-line px-3 py-1.5 text-text hover:border-ndvi"
+                      className="surface-glass rounded-full px-3.5 py-2 text-text transition-colors duration-400 hover:text-ndvi"
                     >
                       ←
                     </button>
@@ -82,7 +83,7 @@ export function Lightbox({ project, index, onIndex, onClose }: LightboxProps) {
                       type="button"
                       onClick={() => onIndex((index + 1) % count)}
                       aria-label="Next screenshot"
-                      className="rounded-full border border-line px-3 py-1.5 text-text hover:border-ndvi"
+                      className="surface-glass rounded-full px-3.5 py-2 text-text transition-colors duration-400 hover:text-ndvi"
                     >
                       →
                     </button>
@@ -92,7 +93,7 @@ export function Lightbox({ project, index, onIndex, onClose }: LightboxProps) {
                   ref={closeRef}
                   type="button"
                   onClick={onClose}
-                  className="rounded-full border border-line px-3 py-1.5 text-text hover:border-burn hover:text-burn"
+                  className="surface-glass rounded-full px-3.5 py-2 text-text transition-colors duration-400 hover:text-burn"
                 >
                   Close
                 </button>

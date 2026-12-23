@@ -7,11 +7,16 @@ import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
+import { Grain } from './components/ui/Grain'
 import { ScrollProgress } from './components/ui/ScrollProgress'
+import { useLenis } from './hooks/useLenis'
 
 export default function App() {
+  useLenis()
+
   return (
     <MotionConfig reducedMotion="user">
+      <Grain />
       <ScrollProgress />
       <Navbar />
       <main id="main" tabIndex={-1} className="focus:outline-none">
